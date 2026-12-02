@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="de">
-<head><base href="built-in-a-day/">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Idle Roman Empire · Built in a Day</title>
+<title>Little Legion Games</title>
 <meta name="robots" content="index,follow">
 <style>
   :root { --bg: #18131f; --panel: #241c2e; --fg: #efe6d6; --muted: #b9ad9c; --gold: #e1b45a; --line: rgba(225,180,90,.25); }
@@ -25,20 +25,33 @@
   footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; display: flex; gap: 16px; flex-wrap: wrap; }
   footer a { color: var(--muted); }
   ul { padding-left: 1.2em; }
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+  .game { display: flex; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; color: var(--fg); text-decoration: none; }
+  .game:hover { border-color: var(--gold); }
+  .game img { width: 72px; height: 72px; border-radius: 16px; }
+  .game b { color: var(--gold); font-size: 1.15rem; font-weight: normal; }
+  .game span { color: var(--muted); font-size: .95rem; }
+  .game .links { font-size: .9rem; }
 </style>
 </head>
 <body>
 <main>
   <nav class="lang"><a href="en.html">English</a></nav>
-  <header><a href="index.html"><img src="icon.png" alt=""></a><a href="index.html"><b>Built in a Day</b><small>Little Legion Games</small></a></header>
-  
-<h1>Baue Rom – Stein für Stein</h1>
-<p>Vom Hüttendorf am Tiber zur Hauptstadt eines Weltreichs: In „Built in a Day: Idle Roman Empire“ baust du Rom durch die Epochen der Geschichte. Historische Berater wie Romulus, Brutus oder Cincinnatus stehen dir zur Seite, und im Codex sammelst du echte, geprüfte Fakten zur römischen Geschichte.</p>
-<div class="box">Bald bei Google Play. Keine Werbung, die du nicht selbst startest – und keine Glücksspiel-Truhen.</div>
+  <header><a href="index.html"><b>Little Legion Games</b><small>Kleines Spielestudio aus Bayern</small></a></header>
+<h1>Unsere Spiele</h1>
+<p>Little Legion Games macht kleine, faire Spiele für Android: ohne Glücksspiel-Truhen, ohne Kontozwang, mit Liebe zum Detail.</p>
+<div class="games">
+  <a class="game" href="survival/index.html"><img src="survival/icon.png" alt=""><b>Mistkeeper</b><span>Halte das Leuchtfeuer am Brennen: Überleben, Bauen und Verteidigen gegen den Nebel. In der Testphase.</span><span class="links">Zur Spielseite →</span></a>
+  <a class="game" href="built-in-a-day/index.html"><img src="built-in-a-day/icon.png" alt=""><b>Built in a Day</b><span>Idle Roman Empire: Baue Rom durch die Epochen der Geschichte, mit echten Fakten im Codex.</span><span class="links">Zur Spielseite →</span></a>
+</div>
 <h2>Rechtliches</h2>
-<ul><li><a href="datenschutz.html">Datenschutzerklärung</a></li><li><a href="impressum.html">Impressum</a></li></ul>
-
-  <footer><span>© 2026 Little Legion Games</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<ul>
+  <li><a href="impressum.html">Impressum</a> (gilt für alle Spiele)</li>
+  <li>Datenschutz je Spiel: <a href="survival/datenschutz.html">Mistkeeper</a> · <a href="built-in-a-day/datenschutz.html">Built in a Day</a></li>
+</ul>
+<h2>Kontakt</h2>
+<p>E-Mail: <a href="mailto:littlelegiongames@proton.me">littlelegiongames@proton.me</a></p>
+  <footer><span>© 2026 Little Legion Games</span><a href="impressum.html">Impressum</a></footer>
 </main>
 </body>
 </html>
