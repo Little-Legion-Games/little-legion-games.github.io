@@ -15,5 +15,10 @@ Datenschutzerklärung (die Adressen stehen in der Play Console und dürfen sich 
 ## Vorgemerkte Änderungen (bei der nächsten Überarbeitung umsetzen)
 
 - **Built in a Day als erstes Spiel** oben links auf beiden Startseiten (vor Mistkeeper) – Wunsch vom 02.12.2026.
-- Ideen zur Optik aus dem Vergleich mit anderen Studios (02.12.2026): Studio-Logo, großes Titelbild je Spiel,
-  Google-Play-Knopf auf den Kacheln, Presse-Seite (Presskit), Kurzinfo „Über uns“.
+- **Optik, entschieden 02.12.2026 (umsetzen):**
+  1. Google-Play-Knopf (offizielles Abzeichen) auf jeder Spiel-Kachel, sobald das Spiel öffentlich ist.
+  2. Ein breites Bild je Spiel oben auf der Kachel (Feature-Grafik aus dem Play-Store-Eintrag) statt nur des App-Symbols.
+  3. Studio-Logo oben statt nur des Schriftzugs (Entwurf über Canva, Prompt im Chat vom 02.12.2026; Marken-/Bildrecherche vor der Nutzung).
+  4. Kurzer Abschnitt „Über uns“ (wer hinter Little Legion Games steht, faire Spiele ohne Glücksspiel-Truhen).
+  6. Favicon (Browser-Reiter) und Vorschaubild für geteilte Links (Open-Graph-Bild).
+- Nicht jetzt: Presse-Seite (Presskit), erst wenn Medien angeschrieben werden.
