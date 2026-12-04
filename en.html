@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Legion Games</title>
+<meta name="description" content="Little Legion Games: small game studio from Bavaria. Built in a Day and Mistkeeper for Android.">
 <meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/llg-mark-32.png">
+<link rel="apple-touch-icon" href="assets/logo/llg-mark-180.png">
+<link rel="alternate" hreflang="de" href="https://little-legion-games.github.io/index.html">
+<link rel="alternate" hreflang="en" href="https://little-legion-games.github.io/en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Little Legion Games">
+<meta property="og:title" content="Little Legion Games">
+<meta property="og:description" content="Little Legion Games: small game studio from Bavaria. Built in a Day and Mistkeeper for Android.">
+<meta property="og:url" content="https://little-legion-games.github.io/en.html">
+<meta property="og:image" content="https://little-legion-games.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg: #18131f; --panel: #241c2e; --fg: #efe6d6; --muted: #b9ad9c; --gold: #e1b45a; --line: rgba(225,180,90,.25); }
   * { box-sizing: border-box; }
@@ -25,28 +40,36 @@
   footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; display: flex; gap: 16px; flex-wrap: wrap; }
   footer a { color: var(--muted); }
   ul { padding-left: 1.2em; }
-  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
-  .game { display: flex; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; color: var(--fg); text-decoration: none; }
+  header img { width: 64px; height: 64px; border-radius: 0; }
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 20px 0; }
+  .game { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--fg); text-decoration: none; }
   .game:hover { border-color: var(--gold); }
-  .game img { width: 72px; height: 72px; border-radius: 16px; }
+  .game .art { width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+  .game .body { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; flex: 1; }
+  .game .title { display: flex; align-items: center; gap: 12px; }
+  .game .title img { width: 48px; height: 48px; border-radius: 12px; }
   .game b { color: var(--gold); font-size: 1.15rem; font-weight: normal; }
   .game span { color: var(--muted); font-size: .95rem; }
-  .game .links { font-size: .9rem; }
+  .game .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .9rem; padding-top: 4px; }
+  .game .links { color: var(--gold); }
+  .badge { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: .8rem; color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
   <nav class="lang"><a href="index.html">Deutsch</a></nav>
-  <header><a href="en.html"><b>Little Legion Games</b><small>A small game studio from Bavaria</small></a></header>
+  <header><img src="assets/logo/llg-logo-160.png" alt="Little Legion Games Logo"><a href="en.html"><b>Little Legion Games</b><small>Small game studio from Bavaria</small></a></header>
 <h1>Our games</h1>
-<p>Little Legion Games makes small, fair games for Android: no loot boxes, no account required, made with care.</p>
+<p>Little Legion Games makes small, fair games for Android: no loot boxes, no forced accounts, lots of care for detail.</p>
 <div class="games">
-  <a class="game" href="survival/en.html"><img src="survival/icon.png" alt=""><b>Mistkeeper</b><span>Keep the beacon burning: survive, build and defend against the mist. In testing.</span><span class="links">Game page →</span></a>
-  <a class="game" href="built-in-a-day/en.html"><img src="built-in-a-day/icon.png" alt=""><b>Built in a Day</b><span>Idle Roman Empire: build Rome through the eras of history, with real facts in the codex.</span><span class="links">Game page →</span></a>
+  <a class="game" href="built-in-a-day/en.html"><img class="art" src="assets/games/built-in-a-day-en.webp" alt="Built in a Day" loading="lazy" width="800" height="391"><div class="body"><div class="title"><img src="built-in-a-day/icon.png" alt=""><b>Built in a Day</b></div><span>Idle Roman Empire: build Rome through the ages of history, with real facts in the codex.</span><div class="foot"><span class="badge">Coming soon to Google Play</span><span class="links">Visit game page →</span></div></div></a>
+  <a class="game" href="survival/en.html"><img class="art" src="assets/games/mistkeeper-en.webp" alt="Mistkeeper" loading="lazy" width="800" height="391"><div class="body"><div class="title"><img src="survival/icon.png" alt=""><b>Mistkeeper</b></div><span>Keep the beacon burning: survive, build and defend against the mist.</span><div class="foot"><span class="badge">Coming soon to Google Play</span><span class="links">Visit game page →</span></div></div></a>
 </div>
+<h2>About us</h2>
+<p>Little Legion Games is a small independent studio from Bavaria, Germany. We make the games we would love to play ourselves: handcrafted with heart instead of ad overload. Every game comes in German and English, needs no account and keeps your progress on your device. We read all feedback and often build it straight into the next update.</p>
 <h2>Legal</h2>
 <ul>
-  <li>Privacy per game: <a href="survival/privacy.html">Mistkeeper</a> · <a href="built-in-a-day/privacy.html">Built in a Day</a></li>
+  <li>Privacy policy per game: <a href="built-in-a-day/privacy.html">Built in a Day</a> · <a href="survival/privacy.html">Mistkeeper</a></li>
 </ul>
 <h2>Contact</h2>
 <p>Email: <a href="mailto:littlelegiongames@proton.me">littlelegiongames@proton.me</a></p>

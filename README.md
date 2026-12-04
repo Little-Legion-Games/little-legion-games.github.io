@@ -12,13 +12,12 @@ Datenschutzerklärung (die Adressen stehen in der Play Console und dürfen sich 
 - `built-in-a-day/` – aus dem Repo built-in-a-day (`node scripts/build-site.mjs`)
 - `survival/` – aus dem Repo Survival_prototype (`npm run site`, Ausgabe `site-dist/survival/`)
 
-## Vorgemerkte Änderungen (bei der nächsten Überarbeitung umsetzen)
+## Startseite (Stand 04.12.2026)
 
-- **Built in a Day als erstes Spiel** oben links auf beiden Startseiten (vor Mistkeeper) – Wunsch vom 02.12.2026.
-- **Optik, entschieden 02.12.2026 (umsetzen):**
-  1. Google-Play-Knopf (offizielles Abzeichen) auf jeder Spiel-Kachel, sobald das Spiel öffentlich ist.
-  2. Ein breites Bild je Spiel oben auf der Kachel (Feature-Grafik aus dem Play-Store-Eintrag) statt nur des App-Symbols.
-  3. Studio-Logo oben statt nur des Schriftzugs. Entwurf (Canva, Banner mit römischem Helm und „LLG“) liegt in `assets/logo/`: `llg-logo.png` (freigestellt), `llg-mark*.png` (kleines Symbol für Favicon/App-Größen). **Freigegeben am 04.12.2026** (Prüfung durch den Inhaber erfolgt).
-  4. Kurzer Abschnitt „Über uns“ (wer hinter Little Legion Games steht, faire Spiele ohne Glücksspiel-Truhen).
-  6. Favicon (Browser-Reiter) und Vorschaubild für geteilte Links (Open-Graph-Bild).
+- Reihenfolge: Built in a Day, dann Mistkeeper. Kachel = Feature-Grafik (`assets/games/<spiel>-de|en.webp`, 800 px aus dem Play-Store-Bild), Symbol, Text, Hinweis „Bald bei Google Play“.
+- Kopf mit Studio-Logo (`assets/logo/llg-logo-160.png`), Abschnitt „Über uns“, Favicon (`llg-mark-32.png`, Apple `llg-mark-180.png`), Vorschaubild für geteilte Links `assets/og-image.png` (1200 × 630).
+
+## Vorgemerkte Änderungen
+
+- Sobald ein Spiel öffentlich ist: Hinweis „Bald bei Google Play“ durch das offizielle Google-Play-Abzeichen mit Link zum Store-Eintrag ersetzen.
 - Nicht jetzt: Presse-Seite (Presskit), erst wenn Medien angeschrieben werden.
