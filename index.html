@@ -41,6 +41,7 @@
   footer a { color: var(--muted); }
   ul { padding-left: 1.2em; }
   header img { width: 64px; height: 64px; border-radius: 0; }
+  header img { width: 64px; height: 64px; border-radius: 0; }
   .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 20px 0; }
   .game { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--fg); text-decoration: none; }
   .game:hover { border-color: var(--gold); }
@@ -52,13 +53,24 @@
   .game span { color: var(--muted); font-size: .95rem; }
   .game .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .9rem; padding-top: 4px; }
   .game .links { color: var(--gold); }
+  .flag { transform-origin: 50% 8%; animation: sway 4.5s ease-in-out infinite; cursor: pointer; }
+  .flag.wave { animation: wave .9s ease-in-out; }
+  @keyframes sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+  @keyframes wave { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 45% { transform: rotate(11deg); } 70% { transform: rotate(-6deg); } 85% { transform: rotate(3deg); } }
+  .game { transition: transform .25s ease, box-shadow .25s ease, border-color .25s; }
+  .game:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(0,0,0,.45), 0 0 18px rgba(225,180,90,.12); }
+  .game .art { transition: transform .5s ease; }
+  .game:hover .art { transform: scale(1.04); }
+  .game .title img { transition: transform .3s ease; }
+  .game:hover .title img { transform: rotate(-8deg) scale(1.08); }
+  @media (prefers-reduced-motion: reduce) { .flag, .flag.wave, .game, .game .art, .game .title img { animation: none; transition: none; transform: none !important; } }
   .badge { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: .8rem; color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
   <nav class="lang"><a href="en.html">English</a></nav>
-  <header><img src="assets/logo/llg-logo-160.png" alt="Little Legion Games Logo"><a href="index.html"><b>Little Legion Games</b><small>Kleines Spielestudio aus Bayern</small></a></header>
+  <header><img class="flag" src="assets/logo/llg-logo-160.png" alt="Little Legion Games Logo"><a href="index.html"><b>Little Legion Games</b></a></header>
 <h1>Unsere Spiele</h1>
 <p>Little Legion Games macht kleine, faire Spiele für Android: ohne Glücksspiel-Truhen, ohne Kontozwang, mit Liebe zum Detail.</p>
 <div class="games">
@@ -75,5 +87,10 @@
 <p>E-Mail: <a href="mailto:littlelegiongames@proton.me">littlelegiongames@proton.me</a></p>
   <footer><span>© 2026 Little Legion Games</span><a href="impressum.html">Impressum</a></footer>
 </main>
+<script>
+  var f = document.querySelector('.flag');
+  f.addEventListener('click', function () { f.classList.remove('wave'); void f.offsetWidth; f.classList.add('wave'); });
+  f.addEventListener('animationend', function (e) { if (e.animationName === 'wave') f.classList.remove('wave'); });
+</script>
 </body>
 </html>

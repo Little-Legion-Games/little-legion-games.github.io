@@ -15,7 +15,7 @@ Datenschutzerklärung (die Adressen stehen in der Play Console und dürfen sich 
 ## Startseite (Stand 04.12.2026)
 
 - Reihenfolge: Built in a Day, dann Mistkeeper. Kachel = Feature-Grafik (`assets/games/<spiel>-de|en.webp`, 800 px aus dem Play-Store-Bild), Symbol, Text, Hinweis „Bald bei Google Play“.
-- Kopf mit Studio-Logo (`assets/logo/llg-logo-160.png`), Abschnitt „Über uns“, Favicon (`llg-mark-32.png`, Apple `llg-mark-180.png`), Vorschaubild für geteilte Links `assets/og-image.png` (1200 × 630).
+- Kopf mit Studio-Logo (`assets/logo/llg-logo-160.png`, schwingt leicht wie ein Banner, beim Antippen kräftiger; Kacheln heben sich beim Überfahren; aus bei „Bewegung reduzieren“) ohne Untertitel, Abschnitt „Über uns“, Favicon (`llg-mark-32.png`, Apple `llg-mark-180.png`), Vorschaubild für geteilte Links `assets/og-image.png` (1200 × 630).
 
 ## Vorgemerkte Änderungen
 
