@@ -17,6 +17,11 @@ Datenschutzerklärung (die Adressen stehen in der Play Console und dürfen sich 
 - Reihenfolge: Built in a Day, dann Mistkeeper. Kachel = Feature-Grafik (`assets/games/<spiel>-de|en.webp`, 800 px aus dem Play-Store-Bild), Symbol, Text, Hinweis „Bald bei Google Play“.
 - Kopf mit Studio-Logo (`assets/logo/llg-logo-160.png`, schwingt leicht wie ein Banner, beim Antippen kräftiger; Kacheln heben sich beim Überfahren; aus bei „Bewegung reduzieren“) ohne Untertitel, Abschnitt „Über uns“, Favicon (`llg-mark-32.png`, Apple `llg-mark-180.png`), Vorschaubild für geteilte Links `assets/og-image.png` (1200 × 630).
 
+## Vorregistrierung (Stand 15.12.2026)
+
+- Built in a Day: Kachel mit neuer Feature-Grafik (Tempel im Lorbeerkranz) und goldenem Knopf „Jetzt vorregistrieren“ zum Play-Store-Eintrag, Start 1. Januar 2027. Die Kachel ist dafür ein `div` mit zwei Links (Spielseite, Play Store) statt eines einzigen Links.
+- Zum Start: Knopftext auf „Bei Google Play laden“ bzw. offizielles Abzeichen umstellen.
+
 ## Vorgemerkte Änderungen
 
 - Sobald ein Spiel öffentlich ist: Hinweis „Bald bei Google Play“ durch das offizielle Google-Play-Abzeichen mit Link zum Store-Eintrag ersetzen.

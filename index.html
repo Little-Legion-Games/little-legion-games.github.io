@@ -64,6 +64,11 @@
   .game .title img { transition: transform .3s ease; }
   .game:hover .title img { transform: rotate(-8deg) scale(1.08); }
   @media (prefers-reduced-motion: reduce) { .flag, .flag.wave, .game, .game .art, .game .title img { animation: none; transition: none; transform: none !important; } }
+  .game .go { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; overflow: hidden; }
+  .game > .foot { padding: 0 16px 16px; }
+  .game .play { background: var(--gold); color: #1d1526; text-decoration: none; font-weight: bold; border-radius: 999px; padding: 6px 16px; }
+  .game .play:hover { filter: brightness(1.1); }
+  .game a.links { text-decoration: none; }
   .badge { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: .8rem; color: var(--muted); }
 </style>
 </head>
@@ -74,7 +79,7 @@
 <h1>Unsere Spiele</h1>
 <p>Little Legion Games macht kleine, faire Spiele für Android: ohne Glücksspiel-Truhen, ohne Kontozwang, mit Liebe zum Detail.</p>
 <div class="games">
-  <a class="game" href="built-in-a-day/index.html"><img class="art" src="assets/games/built-in-a-day-de.webp" alt="Built in a Day" loading="lazy" width="800" height="391"><div class="body"><div class="title"><img src="built-in-a-day/icon.png" alt=""><b>Built in a Day</b></div><span>Idle Roman Empire: Baue Rom durch die Epochen der Geschichte, mit echten Fakten im Codex.</span><div class="foot"><span class="badge">Bald bei Google Play</span><span class="links">Zur Spielseite →</span></div></div></a>
+  <div class="game"><a class="go" href="built-in-a-day/index.html"><img class="art" src="assets/games/built-in-a-day-de.webp" alt="Built in a Day: Idle Rome" loading="lazy" width="800" height="391"><div class="body"><div class="title"><img src="built-in-a-day/icon.png" alt=""><b>Built in a Day</b></div><span>Idle Rome: Baue Rom durch die Epochen der Geschichte, mit echten Fakten im Codex. Start am 1. Januar 2027.</span></div></a><div class="foot"><a class="play" href="https://play.google.com/store/apps/details?id=com.littlelegiongames.builtinaday&amp;hl=de">Jetzt vorregistrieren</a><a class="links" href="built-in-a-day/index.html">Zur Spielseite →</a></div></div>
   <a class="game" href="survival/index.html"><img class="art" src="assets/games/mistkeeper-de.webp" alt="Mistkeeper" loading="lazy" width="800" height="391"><div class="body"><div class="title"><img src="survival/icon.png" alt=""><b>Mistkeeper</b></div><span>Halte das Leuchtfeuer am Brennen: Überleben, Bauen und Verteidigen gegen den Nebel.</span><div class="foot"><span class="badge">Bald bei Google Play</span><span class="links">Zur Spielseite →</span></div></div></a>
 </div>
 <h2>Über uns</h2>
