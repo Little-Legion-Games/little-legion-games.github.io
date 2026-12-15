@@ -20,7 +20,7 @@ Datenschutzerklärung (die Adressen stehen in der Play Console und dürfen sich 
 ## Vorregistrierung (Stand 15.12.2026)
 
 - Built in a Day: Kachel mit neuer Feature-Grafik (Tempel im Lorbeerkranz) und goldenem Knopf „Jetzt vorregistrieren“ zum Play-Store-Eintrag, Start 1. Januar 2027. Die Kachel ist dafür ein `div` mit zwei Links (Spielseite, Play Store) statt eines einzigen Links.
-- Zum Start: Knopftext auf „Bei Google Play laden“ bzw. offizielles Abzeichen umstellen.
+- Ab Start (1. Januar 2027): Knopf „Bei Google Play laden“ / „Get it on Google Play“, Hinweis „Jetzt erhältlich“.
 
 ## Vorgemerkte Änderungen
 
