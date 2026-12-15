@@ -69,6 +69,10 @@
   .game .play { background: var(--gold); color: #1d1526; text-decoration: none; font-weight: bold; border-radius: 999px; padding: 6px 16px; }
   .game .play:hover { filter: brightness(1.1); }
   .game a.links { text-decoration: none; }
+  .social { display: flex; gap: 12px; flex-wrap: wrap; }
+  .social a { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; color: var(--fg); text-decoration: none; background: var(--panel); }
+  .social a:hover { border-color: var(--gold); color: var(--gold); }
+  .social svg { width: 20px; height: 20px; }
   .badge { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: .8rem; color: var(--muted); }
 </style>
 </head>
@@ -84,6 +88,9 @@
 </div>
 <h2>Über uns</h2>
 <p>Little Legion Games ist ein kleines, unabhängiges Studio aus Bayern. Wir machen die Spiele, die wir selbst gern spielen würden: mit Herz und Handarbeit statt Werbeflut. Jedes Spiel erscheint auf Deutsch und Englisch, braucht kein Konto und speichert deinen Fortschritt auf deinem Gerät. Rückmeldungen lesen wir alle und bauen sie oft direkt ins nächste Update ein.</p>
+<h2>Folge uns</h2>
+<p>Neues aus der Werkstatt, Clips und Geschichte in kurzen Videos:</p>
+<p class="social"><a href="https://www.youtube.com/@LittleLegionGames" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>YouTube</a><a href="https://www.tiktok.com/@littlelegiongames" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.3 6.3 0 1 0 5.4 6.3V8.7a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8z"/></svg>TikTok</a></p>
 <h2>Rechtliches</h2>
 <ul>
   <li>Datenschutz je Spiel: <a href="built-in-a-day/datenschutz.html">Built in a Day</a> · <a href="survival/datenschutz.html">Mistkeeper</a></li>

@@ -22,6 +22,10 @@ Datenschutzerklärung (die Adressen stehen in der Play Console und dürfen sich 
 - Built in a Day: Kachel mit neuer Feature-Grafik (Tempel im Lorbeerkranz) und goldenem Knopf „Jetzt vorregistrieren“ zum Play-Store-Eintrag, Start 1. Januar 2027. Die Kachel ist dafür ein `div` mit zwei Links (Spielseite, Play Store) statt eines einzigen Links.
 - Ab Start (1. Januar 2027): Knopf „Bei Google Play laden“ / „Get it on Google Play“, Hinweis „Jetzt erhältlich“.
 
+## Social Media (Stand 15.12.2026)
+
+- YouTube https://www.youtube.com/@LittleLegionGames und TikTok https://www.tiktok.com/@littlelegiongames: Abschnitt „Folge uns“ auf der Startseite und auf der Spielseite von Built in a Day (Quelle dort `site/pages`). Nur Links, keine eingebetteten Videos (sonst Datenschutzerklärung anpassen).
+
 ## Vorgemerkte Änderungen
 
 - Sobald ein Spiel öffentlich ist: Hinweis „Bald bei Google Play“ durch das offizielle Google-Play-Abzeichen mit Link zum Store-Eintrag ersetzen.
