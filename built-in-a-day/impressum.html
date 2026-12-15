@@ -31,6 +31,10 @@
   .play:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(225,180,90,.35); }
   .cta small { color: var(--muted); font-size: .92rem; }
   @media (prefers-reduced-motion: reduce) { .play { transition: none; transform: none !important; } }
+  .social { display: flex; gap: 12px; flex-wrap: wrap; }
+  .social a { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; color: var(--fg); text-decoration: none; background: var(--panel); }
+  .social a:hover { border-color: var(--gold); color: var(--gold); }
+  .social svg { width: 20px; height: 20px; }
 </style>
 </head>
 <body>
