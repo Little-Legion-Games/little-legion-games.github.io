@@ -15,7 +15,7 @@ Datenschutzerklärung (die Adressen stehen in der Play Console und dürfen sich 
 ## Startseite (Stand 04.12.2026)
 
 - Reihenfolge: Built in a Day, dann Mistkeeper. Kachel = Feature-Grafik (`assets/games/<spiel>-de|en.webp`, 800 px aus dem Play-Store-Bild), Symbol, Text, Hinweis „Bald bei Google Play“.
-- Kopf mit Studio-Logo (`assets/logo/llg-logo-160.png`, schwingt leicht wie ein Banner, beim Antippen kräftiger; Kacheln heben sich beim Überfahren; aus bei „Bewegung reduzieren“) ohne Untertitel, Abschnitt „Über uns“, Favicon (`llg-mark-32.png`, Apple `llg-mark-180.png`), Vorschaubild für geteilte Links `assets/og-image.png` (1200 × 630).
+- (bis 20.12.: Kacheln mit Feature-Grafik, schwingendes Logo; ersetzt durch die neue Gestaltung unten) Abschnitt „Über uns“, Favicon (`llg-mark-32.png`, Apple `llg-mark-180.png`), Vorschaubild für geteilte Links `assets/og-image.png` (1200 × 630).
 
 ## Vorregistrierung (Stand 15.12.2026)
 
@@ -25,6 +25,12 @@ Datenschutzerklärung (die Adressen stehen in der Play Console und dürfen sich 
 ## Social Media (Stand 15.12.2026)
 
 - YouTube https://www.youtube.com/@LittleLegionGames und TikTok https://www.tiktok.com/@littlelegiongames: Abschnitt „Folge uns“ auf der Startseite und auf der Spielseite von Built in a Day (Quelle dort `site/pages`). Nur Links, keine eingebetteten Videos (sonst Datenschutzerklärung anpassen).
+
+## Gestaltung (Stand 20.12.2026)
+
+- Neue Gestaltung: Vollbild-Abschnitte mit Spielbildern (Rom aus dem Spiel gerendert, Mistkeeper-Hüter), wenig Text, eckige Knöpfe, feine Goldlinien. Gemeinsame Stile `assets/site.css`, Bilder `assets/img/`, Schriften selbst gehostet in `assets/fonts/` (Castoro Titling für Titel, Cinzel, Cormorant Garamond, Source Sans 3; SIL OFL, `assets/fonts/OFL.txt`). Keine Schriften von Google-Servern laden (Datenschutzerklärung sagt: keine Inhalte von Dritten).
+- Wappen-Animation auf der Startseite: Logo in Ebenen `assets/img/crest-*.webp` (Speer, Tuch, Stange, Lorbeer), das Banner rollt sich ab; läuft beim Laden, bei Maus darüber und beim Antippen (aus bei „Bewegung reduzieren“).
+- Spielseite Built in a Day nutzt dieselbe Gestaltung (Titel in Marcellus SC), Quelle im Repo built-in-a-day unter `site/`.
 
 ## Vorgemerkte Änderungen
 

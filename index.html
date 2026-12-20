@@ -7,6 +7,8 @@
 <meta name="description" content="Little Legion Games: kleines Spielestudio aus Bayern. Built in a Day und Mistkeeper für Android.">
 <meta name="robots" content="index,follow">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/llg-mark-32.png">
+<link rel="preload" href="assets/fonts/castoro-titling.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 <link rel="apple-touch-icon" href="assets/logo/llg-mark-180.png">
 <link rel="alternate" hreflang="de" href="https://little-legion-games.github.io/index.html">
 <link rel="alternate" hreflang="en" href="https://little-legion-games.github.io/en.html">
@@ -20,89 +22,83 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  :root { --bg: #18131f; --panel: #241c2e; --fg: #efe6d6; --muted: #b9ad9c; --gold: #e1b45a; --line: rgba(225,180,90,.25); }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: radial-gradient(ellipse at top, #2d2339, var(--bg) 60%); background-color: var(--bg); color: var(--fg); font: 17px/1.6 Georgia, "Times New Roman", serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 18px 64px; }
-  header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
-  header img { width: 56px; height: 56px; border-radius: 14px; }
-  header a { color: var(--fg); text-decoration: none; }
-  header b { display: block; font-size: 1.25rem; color: var(--gold); letter-spacing: .02em; }
-  header small { color: var(--muted); }
-  h1 { font-size: 1.9rem; color: var(--gold); font-weight: normal; margin: 0 0 6px; }
-  h2 { font-size: 1.2rem; color: var(--gold); font-weight: normal; margin: 30px 0 6px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
-  h3 { font-size: 1.02rem; margin: 18px 0 4px; }
-  a { color: var(--gold); }
-  .meta { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
-  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
-  nav.lang { float: right; font-size: .9rem; }
-  footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; display: flex; gap: 16px; flex-wrap: wrap; }
-  footer a { color: var(--muted); }
-  ul { padding-left: 1.2em; }
-  header img { width: 64px; height: 64px; border-radius: 0; }
-  header img { width: 64px; height: 64px; border-radius: 0; }
-  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 20px 0; }
-  .game { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--fg); text-decoration: none; }
-  .game:hover { border-color: var(--gold); }
-  .game .art { width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
-  .game .body { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; flex: 1; }
-  .game .title { display: flex; align-items: center; gap: 12px; }
-  .game .title img { width: 48px; height: 48px; border-radius: 12px; }
-  .game b { color: var(--gold); font-size: 1.15rem; font-weight: normal; }
-  .game span { color: var(--muted); font-size: .95rem; }
-  .game .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .9rem; padding-top: 4px; }
-  .game .links { color: var(--gold); }
-  .flag { transform-origin: 50% 8%; animation: sway 4.5s ease-in-out infinite; cursor: pointer; }
-  .flag.wave { animation: wave .9s ease-in-out; }
-  @keyframes sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
-  @keyframes wave { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 45% { transform: rotate(11deg); } 70% { transform: rotate(-6deg); } 85% { transform: rotate(3deg); } }
-  .game { transition: transform .25s ease, box-shadow .25s ease, border-color .25s; }
-  .game:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(0,0,0,.45), 0 0 18px rgba(225,180,90,.12); }
-  .game .art { transition: transform .5s ease; }
-  .game:hover .art { transform: scale(1.04); }
-  .game .title img { transition: transform .3s ease; }
-  .game:hover .title img { transform: rotate(-8deg) scale(1.08); }
-  @media (prefers-reduced-motion: reduce) { .flag, .flag.wave, .game, .game .art, .game .title img { animation: none; transition: none; transform: none !important; } }
-  .game .go { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; overflow: hidden; }
-  .game > .foot { padding: 0 16px 16px; }
-  .game .play { background: var(--gold); color: #1d1526; text-decoration: none; font-weight: bold; border-radius: 999px; padding: 6px 16px; }
-  .game .play:hover { filter: brightness(1.1); }
-  .game a.links { text-decoration: none; }
-  .social { display: flex; gap: 12px; flex-wrap: wrap; }
-  .social a { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; color: var(--fg); text-decoration: none; background: var(--panel); }
-  .social a:hover { border-color: var(--gold); color: var(--gold); }
-  .social svg { width: 20px; height: 20px; }
-  .badge { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: .8rem; color: var(--muted); }
-</style>
 </head>
 <body>
-<main>
-  <nav class="lang"><a href="en.html">English</a></nav>
-  <header><img class="flag" src="assets/logo/llg-logo-160.png" alt="Little Legion Games Logo"><a href="index.html"><b>Little Legion Games</b></a></header>
-<h1>Unsere Spiele</h1>
-<p>Little Legion Games macht kleine, faire Spiele für Android: ohne Glücksspiel-Truhen, ohne Kontozwang, mit Liebe zum Detail.</p>
-<div class="games">
-  <div class="game"><a class="go" href="built-in-a-day/index.html"><img class="art" src="assets/games/built-in-a-day-de.webp" alt="Built in a Day: Idle Rome" loading="lazy" width="800" height="391"><div class="body"><div class="title"><img src="built-in-a-day/icon.png" alt=""><b>Built in a Day</b></div><span>Idle Rome: Baue Rom durch die Epochen der Geschichte, mit echten Fakten im Codex. Start am 1. Januar 2027.</span></div></a><div class="foot"><a class="play" href="https://play.google.com/store/apps/details?id=com.littlelegiongames.builtinaday&amp;hl=de">Jetzt vorregistrieren</a><a class="links" href="built-in-a-day/index.html">Zur Spielseite →</a></div></div>
-  <a class="game" href="survival/index.html"><img class="art" src="assets/games/mistkeeper-de.webp" alt="Mistkeeper" loading="lazy" width="800" height="391"><div class="body"><div class="title"><img src="survival/icon.png" alt=""><b>Mistkeeper</b></div><span>Halte das Leuchtfeuer am Brennen: Überleben, Bauen und Verteidigen gegen den Nebel.</span><div class="foot"><span class="badge">Bald bei Google Play</span><span class="links">Zur Spielseite →</span></div></div></a>
-</div>
-<h2>Über uns</h2>
-<p>Little Legion Games ist ein kleines, unabhängiges Studio aus Bayern. Wir machen die Spiele, die wir selbst gern spielen würden: mit Herz und Handarbeit statt Werbeflut. Jedes Spiel erscheint auf Deutsch und Englisch, braucht kein Konto und speichert deinen Fortschritt auf deinem Gerät. Rückmeldungen lesen wir alle und bauen sie oft direkt ins nächste Update ein.</p>
-<h2>Folge uns</h2>
-<p>Neues aus der Werkstatt, Clips und Geschichte in kurzen Videos:</p>
-<p class="social"><a href="https://www.youtube.com/@LittleLegionGames" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>YouTube</a><a href="https://www.tiktok.com/@littlelegiongames" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.3 6.3 0 1 0 5.4 6.3V8.7a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8z"/></svg>TikTok</a></p>
-<h2>Rechtliches</h2>
-<ul>
-  <li>Datenschutz je Spiel: <a href="built-in-a-day/datenschutz.html">Built in a Day</a> · <a href="survival/datenschutz.html">Mistkeeper</a></li>
-</ul>
-<h2>Kontakt</h2>
-<p>E-Mail: <a href="mailto:littlelegiongames@proton.me">littlelegiongames@proton.me</a></p>
-  <footer><span>© 2026 Little Legion Games</span><a href="impressum.html">Impressum</a></footer>
-</main>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo/llg-logo-160.png" alt="">Little Legion</a>
+  <nav><a href="#spiele">Spiele</a><a href="#studio">Studio</a><a href="#kontakt">Kontakt</a><a class="lang" href="en.html">English</a></nav>
+</div></header>
+
+<section class="bleed hero center">
+  <div class="bg" aria-hidden="true"></div><div class="bg2" aria-hidden="true"></div><div class="shade"></div>
+  <div class="wrap" style="padding-top:110px;padding-bottom:90px">
+    <div class="crest-anim" id="crest" role="img" aria-label="Wappen von Little Legion Games">
+      <img class="spear" src="assets/img/crest-spear.webp" alt="">
+      <img class="cloth" src="assets/img/crest-cloth.webp" alt="">
+      <img class="bar" src="assets/img/crest-bar.webp" alt="">
+      <span class="roll"></span>
+      <img class="laurel" src="assets/img/crest-laurel.webp" alt="">
+    </div>
+    <h1 class="display">Little Legion Games</h1>
+  </div>
+  <span class="scroll" aria-hidden="true"></span>
+</section>
+
+<section id="spiele" class="bleed bid">
+  <div class="bg" aria-hidden="true"></div><div class="shade"></div>
+  <div class="wrap"><div class="panel reveal">
+    <h2 class="display">Built in a Day</h2>
+    <p class="lead">Baue Rom vom Hüttendorf zum Weltreich.</p>
+    <div class="actions">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.littlelegiongames.builtinaday&amp;hl=de">Bei Google Play vorregistrieren</a>
+      <a class="link" href="built-in-a-day/index.html">Zum Spiel</a>
+    </div>
+    <p class="note" style="margin-top:18px">Start am 1. Januar 2027</p>
+  </div></div>
+</section>
+
+<section class="bleed mk">
+  <div class="bg" aria-hidden="true"></div><div class="shade"></div>
+  <div class="wrap"><div class="panel reveal">
+    <h2 class="display">Mistkeeper</h2>
+    <p class="lead">Halte das Leuchtfeuer am Brennen, wenn der Nebel kommt.</p>
+    <div class="actions">
+      <span class="btn ghost">Demnächst bei Google Play</span>
+      <a class="link" href="survival/index.html">Zum Spiel</a>
+    </div>
+  </div></div>
+</section>
+
+<section id="studio" class="pad studio">
+  <div class="wrap reveal"><p>Little Legion Games ist ein kleines, unabhängiges Studio aus Bayern. Jedes unserer Spiele erscheint auf Deutsch und Englisch und speichert deinen Fortschritt auf deinem Gerät. Wir lesen jede Rückmeldung, und vieles davon landet im nächsten Update.</p></div>
+  <div class="wrap" style="margin-top:80px">
+    <div class="facts reveal">
+      <div><b>Kein Konto</b><span>Dein Fortschritt bleibt auf deinem Gerät.</span></div>
+      <div><b>Keine Truhen</b><span>Kein Glücksspiel um Belohnungen.</span></div>
+      <div><b>Deutsch &amp; Englisch</b><span>Jedes Spiel in beiden Sprachen.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="sig"><img src="assets/logo/llg-logo-160.png" alt=""><div><b>LITTLE LEGION GAMES</b><br>© 2026</div></div>
+    <div><h4>Kontakt</h4><a href="mailto:littlelegiongames@proton.me">littlelegiongames@proton.me</a><a href="https://www.youtube.com/@LittleLegionGames" rel="me noopener" target="_blank">YouTube</a><a href="https://www.tiktok.com/@littlelegiongames" rel="me noopener" target="_blank">TikTok</a></div>
+    <div><h4>Rechtliches</h4><a href="impressum.html">Impressum</a><a href="built-in-a-day/datenschutz.html">Datenschutz Built in a Day</a><a href="survival/datenschutz.html">Datenschutz Mistkeeper</a></div>
+  </div>
+</footer>
 <script>
-  var f = document.querySelector('.flag');
-  f.addEventListener('click', function () { f.classList.remove('wave'); void f.offsetWidth; f.classList.add('wave'); });
-  f.addEventListener('animationend', function (e) { if (e.animationName === 'wave') f.classList.remove('wave'); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  // Wappen: Speer stößt durch das eingerollte Banner, das sich abrollt (beim Laden, Maus darüber, Antippen)
+  var crest = document.getElementById('crest'), busy = false;
+  function play() { if (busy) return; busy = true; crest.classList.remove('play'); void crest.offsetWidth; crest.classList.add('play'); }
+  crest.querySelector('.laurel').addEventListener('animationend', function () { busy = false; });
+  crest.addEventListener('mouseenter', play);
+  crest.addEventListener('click', function () { busy = false; play(); });
+  play();
 </script>
 </body>
 </html>
