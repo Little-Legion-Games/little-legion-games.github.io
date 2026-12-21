@@ -76,7 +76,7 @@ section { position: relative; }
 /* Fuß */
 footer { border-top: 1px solid var(--hair); padding: 56px 0 70px; color: var(--muted); font-size: .9rem; }
 footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-footer h4 { font: 500 .7rem/1 "Cinzel", serif; letter-spacing: .28em; text-transform: uppercase; color: var(--paper); margin: 0 0 18px; }
+footer h2 { font: 500 .7rem/1 "Cinzel", serif; letter-spacing: .28em; text-transform: uppercase; color: var(--paper); margin: 0 0 18px; }
 footer a { color: var(--muted); text-decoration: none; display: block; margin: 0 0 8px; }
 footer a:hover { color: var(--gold-hi); }
 footer .sig { display: flex; gap: 14px; align-items: center; }
@@ -133,7 +133,8 @@ footer .sig img { width: 42px; height: 42px; }
 .berater .bg { background-image: url(img/bg-koenig.webp); background-position: center 60%; }
 .berater .shade { background: linear-gradient(90deg, rgba(28,25,36,.95) 0%, rgba(28,25,36,.8) 45%, rgba(28,25,36,.35) 100%), linear-gradient(180deg, var(--ink), transparent 20%, transparent 80%, var(--ink)); }
 .berater .split { padding-top: 80px; padding-bottom: 80px; }
-.shots { display: flex; gap: 30px; justify-content: center; }
+.shots { display: flex; gap: 30px; justify-content: center; align-items: flex-start; }
+.shots img { height: auto; }
 .shots img { width: min(260px, 40vw); box-shadow: 0 40px 80px rgba(0,0,0,.55), 0 0 0 1px var(--hair); }
 .shots img:nth-child(2) { margin-top: 70px; }
 .bonus { min-height: 80svh; }
@@ -182,3 +183,11 @@ html.snapping body { position: relative; }
 .snap.last > footer { width: 100%; align-self: stretch; }
 .snap.last > .wrap { margin-top: auto; }
 .snap > .wrap { min-width: 0; max-width: min(var(--wrap), 100%); }
+
+/* Handy hochkant: zugeschnittene Hintergründe (gleicher Ausschnitt, halbe Dateigröße), Titel ohne Einblenden */
+@media (max-width: 820px) and (max-aspect-ratio: 4/5) {
+  .hero .bg { background-image: url(img/bg-rom-abend-m.webp); }
+  .berater .bg { background-image: url(img/bg-koenig-m.webp); }
+  .bonus .bg { background-image: url(img/bg-republik-abend-m.webp); }
+}
+@media (max-width: 820px) { .hero .reveal { opacity: 1; transform: none; transition: none; } }
