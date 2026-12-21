@@ -22,12 +22,17 @@
   // Rastpunkte als eigene, unbewegte Elemente: die Abschnitte selbst werden beim Scrollen verschoben
   var pts = secs.slice().reverse().map(function () { var m = document.createElement('div'); m.className = 'snap-pt'; m.setAttribute('aria-hidden', 'true'); document.body.insertBefore(m, document.body.firstChild); return m; }).reverse();
   function measure() {
-    var t = 0;
-    tops = secs.map(function (s) { var r = t; t += s.offsetHeight; return r; });
-    pts.forEach(function (m, i) { m.style.top = tops[i] + 'px'; m.style.height = secs[i].offsetHeight + 'px'; });
+    tops = secs.map(function (s) { return s.offsetTop; });
+    // Rastpunkte in CSS-Einheiten (dvh), damit sie beim Ein-/Ausblenden der Browserleisten sofort mitwandern
+    pts.forEach(function (m, i) {
+      var last = i === secs.length - 1;
+      m.style.top = 'calc(' + i + ' * var(--vh, 1vh) * 100)';
+      m.style.height = last ? secs[i].offsetHeight + 'px' : 'calc(var(--vh, 1vh) * 100)';
+    });
   }
   function update() {
     ticking = false;
+    tops = secs.map(function (s) { return s.offsetTop; });
     var y = window.scrollY, vh = window.innerHeight, cur = 0;
     secs.forEach(function (s, i) {
       var h = s.offsetHeight, p = Math.max(0, Math.min(1, (y - tops[i]) / h));
@@ -60,6 +65,19 @@
     go(down ? i + 1 : (y > tops[i] + 2 ? i : i - 1));
   }, { passive: false });
   measure(); update();
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  // Sicherheitsnetz (Handy): bleibt das Scrollen zwischen zwei Abschnitten stehen, sanft zum nächsten einrasten
+  var touching = false, idle = 0;
+  function settle() {
+    if (touching || Date.now() < lock) return;
+    var y = window.scrollY, last = secs.length - 1;
+    if (y >= tops[last] - 2) return;
+    var best = 0; tops.forEach(function (t, k) { if (Math.abs(t - y) < Math.abs(tops[best] - y)) best = k; });
+    if (Math.abs(tops[best] - y) > 2) { lock = Date.now() + 700; window.scrollTo({ top: tops[best], behavior: 'smooth' }); }
+  }
+  function later() { clearTimeout(idle); idle = setTimeout(settle, 160); }
+  window.addEventListener('touchstart', function () { touching = true; clearTimeout(idle); }, { passive: true });
+  window.addEventListener('touchend', function () { touching = false; later(); }, { passive: true });
+  window.addEventListener('touchcancel', function () { touching = false; later(); }, { passive: true });
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } later(); }, { passive: true });
   window.addEventListener('resize', function () { measure(); update(); });
 })();
