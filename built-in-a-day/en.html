@@ -15,7 +15,7 @@
   <a class="lang" href="index.html">Deutsch</a>
 </div></header>
 
-<section class="bleed hero center">
+<section class="bleed hero center snap" data-label="Home">
   <div class="bg" role="img" aria-label="Rome in the imperial era in the game, at dusk"></div><div class="shade"></div>
   <div class="wrap" style="padding-top:110px;padding-bottom:90px">
     <h1 class="display reveal">Rome in a day?<br><em>Can you do it?</em></h1>
@@ -25,7 +25,7 @@
   <span class="scroll" aria-hidden="true"></span>
 </section>
 
-<section class="pad" style="padding-top:60px">
+<section class="pad snap" data-label="Eras">
   <div class="wrap">
     <h2 class="h2 reveal">From a hut to an empire</h2>
     <div class="epochs reveal">
@@ -37,7 +37,7 @@
   </div>
 </section>
 
-<section class="bleed berater">
+<section class="bleed berater snap" data-label="Advisors">
   <div class="bg" aria-hidden="true"></div><div class="shade"></div>
   <div class="wrap split">
     <div class="reveal">
@@ -48,7 +48,7 @@
   </div>
 </section>
 
-<section class="bleed bonus center">
+<section class="bleed bonus center snap" data-label="Pre-register">
   <div class="bg" aria-hidden="true"></div><div class="shade"></div>
   <div class="wrap reveal">
     <h2 class="h2">“First Legion” crest and 100 laurels at launch</h2>
@@ -66,5 +66,6 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   } else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
 </script>
+<script src="assets/snap.js"></script>
 </body>
 </html>
