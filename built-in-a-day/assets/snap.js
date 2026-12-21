@@ -93,6 +93,7 @@
       if (mode === 'native' || e.touches.length !== 1) return;
       var cy = e.touches[0].clientY, dy = cy - sy, dx = e.touches[0].clientX - sx;
       if (!mode) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; // Tippen mit leichtem Zittern bleibt ein Tippen
         if (Math.abs(dx) > Math.abs(dy)) { mode = 'native'; return; } // z. B. Epochen-Leiste seitlich wischen
         var last = secs.length - 1;
         // im letzten Abschnitt (mit Fuß) normal scrollen, außer ganz oben nach unten ziehen
