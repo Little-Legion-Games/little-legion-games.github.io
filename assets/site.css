@@ -232,3 +232,5 @@ html.snapping body { position: relative; }
 @media (max-width: 820px) { .studio-body .facts > div { padding: 22px 18px; } }
 .snap.last > footer { width: 100%; align-self: stretch; }
 .snap > .wrap { min-width: 0; max-width: min(var(--wrap), 100%); }
+.facts.two { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto; }
+@media (max-width: 820px) { .facts.two { grid-template-columns: 1fr; } }
