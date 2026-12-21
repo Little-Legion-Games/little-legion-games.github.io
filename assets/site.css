@@ -244,3 +244,6 @@ html.snapping body { position: relative; }
   .hero .bg { background-image: url(img/bg-rom-nacht-m.webp); }
   .bid .bg { background-image: url(img/bg-rom-tag-m.webp); }
 }
+
+/* Handy: Navigation ausgeblendet, aber der Sprachwechsel bleibt sichtbar */
+@media (max-width: 820px) { .top nav { display: flex; } .top nav a:not(.lang) { display: none; } }
