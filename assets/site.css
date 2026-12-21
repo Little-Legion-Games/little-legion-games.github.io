@@ -211,11 +211,11 @@ footer .sig b { color: var(--paper); font: 500 .8rem/1.4 "Cinzel", serif; letter
 /* Seitenweises Scrollen (assets/snap.js): Abschnitte füllen den Bildschirm und schieben sich übereinander */
 html.snapping { scroll-snap-type: y mandatory; }
 /* der Abschnitt bleibt beim Weiterscrollen stehen (verschiebt sich mit), der nächste legt sich darüber */
-.snap { position: relative; background: var(--ink); height: 100vh; height: 100svh; min-height: 0; overflow: hidden; transform-origin: 50% 100%; transform: translateY(calc(var(--p, 0) * 100%)) scale(calc(1 - var(--p, 0) * .05)); will-change: transform; }
+.snap { position: relative; background: var(--ink); height: 100vh; height: 100svh; height: 100dvh; min-height: 0; overflow: hidden; transform-origin: 50% 100%; transform: translateY(calc(var(--p, 0) * 100%)) scale(calc(1 - var(--p, 0) * .05)); will-change: transform; }
 .snap::after { content: ""; position: absolute; inset: 0; z-index: 20; background: #0c0a10; opacity: calc(var(--p, 0) * .8); pointer-events: none; }
 .snap-pt { position: absolute; left: 0; width: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
 html.snapping body { position: relative; }
-.snap.last { position: relative; height: auto; min-height: 100vh; min-height: 100svh; transform: none; display: flex; flex-direction: column; }
+.snap.last { position: relative; height: auto; min-height: 100vh; min-height: 100svh; min-height: 100dvh; transform: none; display: flex; flex-direction: column; }
 .snap.last::after { display: none; }
 .snap.last > footer { margin-top: auto; }
 .snap .bg { scale: 1.14; transition: scale 1.8s cubic-bezier(.2,.7,.2,1); }
