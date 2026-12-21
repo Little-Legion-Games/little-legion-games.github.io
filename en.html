@@ -29,7 +29,7 @@
   <nav><a href="#spiele">Games</a><a href="#studio">Studio</a><a href="#kontakt">Contact</a><a class="lang" href="index.html">Deutsch</a></nav>
 </div></header>
 
-<section class="bleed hero center">
+<section class="bleed hero center snap" data-label="Home">
   <div class="bg" aria-hidden="true"></div><div class="bg2" aria-hidden="true"></div><div class="shade"></div>
   <div class="wrap" style="padding-top:110px;padding-bottom:90px">
     <div class="crest-anim" id="crest" role="img" aria-label="Little Legion Games crest">
@@ -44,7 +44,7 @@
   <span class="scroll" aria-hidden="true"></span>
 </section>
 
-<section id="spiele" class="bleed bid">
+<section id="spiele" class="bleed bid snap" data-label="Built in a Day">
   <div class="bg" aria-hidden="true"></div><div class="shade"></div>
   <div class="wrap"><div class="panel reveal">
     <h2 class="display">Built in a Day</h2>
@@ -57,7 +57,7 @@
   </div></div>
 </section>
 
-<section class="bleed mk">
+<section class="bleed mk snap" data-label="Mistkeeper">
   <div class="bg" aria-hidden="true"></div><div class="shade"></div>
   <div class="wrap"><div class="panel reveal">
     <h2 class="display">Mistkeeper</h2>
@@ -69,7 +69,8 @@
   </div></div>
 </section>
 
-<section id="studio" class="pad studio">
+<section id="studio" class="studio snap last" data-label="Studio">
+  <div class="studio-body">
   <div class="wrap reveal"><p>Little Legion Games is a small independent studio from Bavaria, Germany. Every game of ours comes in German and English and keeps your progress on your device. We read all feedback, and a lot of it ends up in the next update.</p></div>
   <div class="wrap" style="margin-top:80px">
     <div class="facts reveal">
@@ -78,8 +79,7 @@
       <div><b>German &amp; English</b><span>Every game in both languages.</span></div>
     </div>
   </div>
-</section>
-
+  </div>
 <footer id="kontakt">
   <div class="wrap">
     <div class="sig"><img src="assets/logo/llg-logo-160.png" alt=""><div><b>LITTLE LEGION GAMES</b><br>© 2026</div></div>
@@ -87,6 +87,9 @@
     <div><h4>Legal</h4><a href="imprint.html">Legal notice</a><a href="built-in-a-day/privacy.html">Privacy Built in a Day</a><a href="survival/privacy.html">Privacy Mistkeeper</a></div>
   </div>
 </footer>
+</section>
+
+
 <script>
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
@@ -100,5 +103,6 @@
   crest.addEventListener('click', function () { busy = false; play(); });
   play();
 </script>
+<script src="assets/snap.js"></script>
 </body>
 </html>
