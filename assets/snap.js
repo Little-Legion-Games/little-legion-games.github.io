@@ -65,19 +65,72 @@
     go(down ? i + 1 : (y > tops[i] + 2 ? i : i - 1));
   }, { passive: false });
   measure(); update();
-  // Sicherheitsnetz (Handy): bleibt das Scrollen zwischen zwei Abschnitten stehen, sanft zum nächsten einrasten
-  var touching = false, idle = 0;
-  function settle() {
-    if (touching || Date.now() < lock) return;
-    var y = window.scrollY, last = secs.length - 1;
-    if (y >= tops[last] - 2) return;
-    var best = 0; tops.forEach(function (t, k) { if (Math.abs(t - y) < Math.abs(tops[best] - y)) best = k; });
-    if (Math.abs(tops[best] - y) > 2) { lock = Date.now() + 700; window.scrollTo({ top: tops[best], behavior: 'smooth' }); }
+  // Touch (Handy): Wischen selbst steuern statt CSS-Snap. Die Seite folgt dem Finger, beim Loslassen gleitet sie
+  // zum nächsten Abschnitt. Da der Browser dabei nicht selbst scrollt, bleiben seine Leisten stehen (keine Höhensprünge).
+  var touchMode = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  var anim = 0, gliding = false;
+  function to(y) { window.scrollTo({ top: y, behavior: 'instant' }); }
+  function glide(target) {
+    cancelAnimationFrame(anim);
+    var from = window.scrollY, d = target - from, t0 = performance.now(), dur = Math.min(520, 260 + Math.abs(d) * 0.35);
+    if (Math.abs(d) < 1) return;
+    gliding = true;
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      to(from + d * e);
+      if (k < 1) anim = requestAnimationFrame(step); else gliding = false;
+    })(t0);
   }
-  function later() { clearTimeout(idle); idle = setTimeout(settle, 160); }
-  window.addEventListener('touchstart', function () { touching = true; clearTimeout(idle); }, { passive: true });
-  window.addEventListener('touchend', function () { touching = false; later(); }, { passive: true });
-  window.addEventListener('touchcancel', function () { touching = false; later(); }, { passive: true });
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } later(); }, { passive: true });
+  if (touchMode) {
+    root.classList.add('touchpaging');
+    var sy = 0, sx = 0, y0 = 0, t0 = 0, mode = '', lastY = 0, lastT = 0, vel = 0;
+    window.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { mode = 'native'; return; }
+      cancelAnimationFrame(anim); gliding = false;
+      sy = lastY = e.touches[0].clientY; sx = e.touches[0].clientX; y0 = window.scrollY; t0 = lastT = Date.now(); vel = 0; mode = '';
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (mode === 'native' || e.touches.length !== 1) return;
+      var cy = e.touches[0].clientY, dy = cy - sy, dx = e.touches[0].clientX - sx;
+      if (!mode) {
+        if (Math.abs(dx) > Math.abs(dy)) { mode = 'native'; return; } // z. B. Epochen-Leiste seitlich wischen
+        var last = secs.length - 1;
+        // im letzten Abschnitt (mit Fuß) normal scrollen, außer ganz oben nach unten ziehen
+        mode = (y0 >= tops[last] - 2 && (dy < 0 || y0 > tops[last] + 2)) ? 'native' : 'page';
+        if (mode === 'native') return;
+      }
+      e.preventDefault();
+      var now = Date.now(); if (now > lastT) vel = 0.7 * vel + 0.3 * ((cy - lastY) / (now - lastT)); lastY = cy; lastT = now;
+      to(Math.max(0, Math.min(tops[secs.length - 1], y0 - dy)));
+    }, { passive: false });
+    // Nach normalem Scrollen im letzten Abschnitt (mit Schwung) nie zwischen zwei Abschnitten stehen bleiben
+    var touching = false, idle = 0;
+    window.addEventListener('touchstart', function () { touching = true; clearTimeout(idle); }, { passive: true });
+    window.addEventListener('scroll', function () {
+      clearTimeout(idle);
+      idle = setTimeout(function () {
+        if (touching || gliding) return;
+        var y = window.scrollY, last = secs.length - 1;
+        if (y >= tops[last] - 2) return;
+        var best = 0; tops.forEach(function (t, k) { if (Math.abs(t - y) < Math.abs(tops[best] - y)) best = k; });
+        if (Math.abs(tops[best] - y) > 2) glide(tops[best]);
+      }, 140);
+    }, { passive: true });
+    function end() {
+      touching = false;
+      if (mode !== 'page') { mode = ''; return; }
+      mode = '';
+      var dy = lastY - sy, i = 0;
+      tops.forEach(function (t, k) { if (y0 >= t - 2) i = k; });
+      var h = window.innerHeight, target = i;
+      if (dy < -h * 0.12 || vel < -0.35) target = i + 1;
+      else if (dy > h * 0.12 || vel > 0.35) target = y0 > tops[i] + 2 ? i : i - 1;
+      target = Math.max(0, Math.min(secs.length - 1, target));
+      glide(tops[target]);
+    }
+    window.addEventListener('touchend', end, { passive: true });
+    window.addEventListener('touchcancel', end, { passive: true });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', function () { measure(); update(); });
 })();
