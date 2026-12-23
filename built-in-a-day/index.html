@@ -5,54 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Idle Rome · Built in a Day</title>
 <meta name="robots" content="index,follow">
-<style>
-  :root { --bg: #18131f; --panel: #241c2e; --fg: #efe6d6; --muted: #b9ad9c; --gold: #e1b45a; --line: rgba(225,180,90,.25); }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: radial-gradient(ellipse at top, #2d2339, var(--bg) 60%); background-color: var(--bg); color: var(--fg); font: 17px/1.6 Georgia, "Times New Roman", serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 18px 64px; }
-  header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
-  header img { width: 56px; height: 56px; border-radius: 14px; }
-  header a { color: var(--fg); text-decoration: none; }
-  header b { display: block; font-size: 1.25rem; color: var(--gold); letter-spacing: .02em; }
-  header small { color: var(--muted); }
-  h1 { font-size: 1.9rem; color: var(--gold); font-weight: normal; margin: 0 0 6px; }
-  h2 { font-size: 1.2rem; color: var(--gold); font-weight: normal; margin: 30px 0 6px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
-  h3 { font-size: 1.02rem; margin: 18px 0 4px; }
-  a { color: var(--gold); }
-  .meta { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
-  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
-  nav.lang { float: right; font-size: .9rem; }
-  footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; display: flex; gap: 16px; flex-wrap: wrap; }
-  footer a { color: var(--muted); }
-  ul { padding-left: 1.2em; }
-  .hero { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); margin: 0 0 22px; }
-  .cta { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; margin: 20px 0; }
-  .play { display: inline-block; background: var(--gold); color: #1d1526; text-decoration: none; font-weight: bold; border-radius: 999px; padding: 11px 22px; box-shadow: 0 4px 14px rgba(225,180,90,.25); transition: transform .2s ease, box-shadow .2s ease; }
-  .play:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(225,180,90,.35); }
-  .cta small { color: var(--muted); font-size: .92rem; }
-  @media (prefers-reduced-motion: reduce) { .play { transition: none; transform: none !important; } }
-  .social { display: flex; gap: 12px; flex-wrap: wrap; }
-  .social a { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; color: var(--fg); text-decoration: none; background: var(--panel); }
-  .social a:hover { border-color: var(--gold); color: var(--gold); }
-  .social svg { width: 20px; height: 20px; }
-</style>
+<meta name="description" content="Baue Rom an einem Tag: von den Hütten am Tiber bis zum Weltreich. Idle-Spiel für Android mit 59 Beratern aus Roms Geschichte. Start am 1. Januar 2027.">
+<meta property="og:description" content="Baue Rom an einem Tag: von den Hütten am Tiber bis zum Weltreich. Idle-Spiel für Android mit 59 Beratern aus Roms Geschichte. Start am 1. Januar 2027.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preload" href="assets/fonts/marcellus-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
-<main>
-  <nav class="lang"><a href="en.html">English</a></nav>
-  <header><a href="index.html"><img src="icon.png" alt=""></a><a href="index.html"><b>Built in a Day</b><small>Little Legion Games</small></a></header>
-  
-<img class="hero" src="feature-de.webp" alt="Built in a Day: Idle Rome – Rom an einem Tag? Schaffst du es?" width="1024" height="500">
-<h1>Baue Rom – Stein für Stein</h1>
-<p>Vom Hüttendorf am Tiber zur Hauptstadt eines Weltreichs: In „Built in a Day: Idle Rome“ baust du Rom durch die Epochen der Geschichte. Historische Berater wie Romulus, Brutus oder Cincinnatus stehen dir zur Seite, und im Codex sammelst du echte, geprüfte Fakten zur römischen Geschichte.</p>
-<div class="cta"><a class="play" href="https://play.google.com/store/apps/details?id=com.littlelegiongames.builtinaday&amp;hl=de">Bei Google Play laden</a><small>Jetzt erhältlich – seit 1. Januar 2027</small></div>
-<div class="box">Kostenlos spielbar auf Deutsch, Englisch und Italienisch. Keine Werbung, die du nicht selbst startest – und keine Glücksspiel-Truhen.</div>
-<h2>Folge uns</h2>
-<p class="social"><a href="https://www.youtube.com/@LittleLegionGames" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>YouTube</a><a href="https://www.tiktok.com/@littlelegiongames" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.3 6.3 0 1 0 5.4 6.3V8.7a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8z"/></svg>TikTok</a></p>
-<h2>Rechtliches</h2>
-<ul><li><a href="datenschutz.html">Datenschutzerklärung</a></li><li><a href="impressum.html">Impressum</a></li></ul>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="assets/img/llg-logo-160.png" alt="">Little Legion</a>
+  <a class="lang" href="en.html">English</a>
+</div></header>
 
-  <footer><span>© 2026 Little Legion Games</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
-</main>
+<section class="bleed hero center snap" data-label="Start">
+  <div class="bg" role="img" aria-label="Rom zur Kaiserzeit im Spiel, am Abend"></div><div class="shade"></div>
+  <div class="wrap" style="padding-top:110px;padding-bottom:90px">
+    <h1 class="display reveal">Rom an einem Tag?<br><em>Schaffst du es?</em></h1>
+    <div class="actions reveal" style="margin-top:44px"><a class="btn" href="https://play.google.com/store/apps/details?id=com.littlelegiongames.builtinaday&amp;hl=de">Bei Google Play vorregistrieren</a></div>
+    <p class="note reveal" style="margin-top:18px;color:#d6ccbd">Start am 1. Januar 2027</p>
+  </div>
+  <span class="scroll" aria-hidden="true"></span>
+</section>
+
+<section class="pad snap" data-label="Epochen">
+  <div class="wrap">
+    <h2 class="h2 reveal">Von der Hütte zum Weltreich</h2>
+    <div class="epochs reveal">
+      <figure><img src="assets/img/ep-koenig.webp" alt="Königszeit im Spiel" loading="lazy"><figcaption><span class="n">I</span>Königszeit<small>753 v. Chr.: Hütten am Tiber</small></figcaption></figure>
+      <figure><img src="assets/img/ep-republik.webp" alt="Republik im Spiel" loading="lazy"><figcaption><span class="n">II</span>Republik<small>Senat, Konsuln, Aquädukte</small></figcaption></figure>
+      <figure><img src="assets/img/ep-kaiser.webp" alt="Kaiserzeit im Spiel" loading="lazy"><figcaption><span class="n">III</span>Kaiserzeit<small>Das Kolosseum</small></figcaption></figure>
+      <figure><img src="assets/img/ep-spaet.webp" alt="Spätantike im Spiel" loading="lazy"><figcaption><span class="n">IV</span>Spätantike<small>Thermen und Paläste</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bleed berater snap" data-label="Berater">
+  <div class="bg" aria-hidden="true"></div><div class="shade"></div>
+  <div class="wrap split">
+    <div class="reveal">
+      <h2 class="h2">59 Berater aus Roms Geschichte</h2>
+      <p class="lead" style="margin-top:22px">Romulus, Brutus, Cincinnatus und viele mehr. Dazu echte Geschichte im Codex.</p>
+    </div>
+    <div class="shots reveal"><img src="assets/img/shot-de-3.webp" alt="Screenshot: Berater" loading="lazy" width="540" height="960"><img src="assets/img/shot-de-5.webp" alt="Screenshot: Quiz im Codex" loading="lazy" width="540" height="960"></div>
+  </div>
+</section>
+
+<section class="bleed bonus center snap" data-label="Vorregistrierung">
+  <div class="bg" aria-hidden="true"></div><div class="shade"></div>
+  <div class="wrap reveal">
+    <h2 class="h2">Wappen „Erste Legion“ und 100 Lorbeeren zum Start</h2>
+    <p class="lead">Für alle, die sich jetzt vorregistrieren.</p>
+    <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.littlelegiongames.builtinaday&amp;hl=de">Bei Google Play vorregistrieren</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div class="sig"><img src="assets/img/llg-logo-160.png" alt=""><div><b>LITTLE LEGION GAMES</b><br>© 2026 · <a href="../index.html">Alle Spiele</a></div></div><div><h2>Folgen</h2><a href="https://www.youtube.com/@LittleLegionGames" rel="me noopener" target="_blank">YouTube</a><a href="https://www.tiktok.com/@littlelegiongames" rel="me noopener" target="_blank">TikTok</a></div><div><h2>Rechtliches</h2><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></div>
+</footer>
+<script>
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+</script>
+<script src="assets/snap.js?v=6"></script>
 </body>
 </html>
