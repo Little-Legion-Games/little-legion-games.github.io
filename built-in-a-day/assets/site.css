@@ -137,6 +137,13 @@ footer .sig img { width: 42px; height: 42px; }
 .shots img { height: auto; }
 .shots img { width: min(260px, 40vw); box-shadow: 0 40px 80px rgba(0,0,0,.55), 0 0 0 1px var(--hair); }
 .shots img:nth-child(2) { margin-top: 70px; }
+/* Was ist das Spiel: ein Satz und drei Zahlen über der Stadt bei Tag */
+.about .bg { background-image: url(img/bg-rom-tag.webp); }
+.about .shade { background: linear-gradient(180deg, var(--ink), rgba(28,25,36,.72) 25%, rgba(28,25,36,.72) 75%, var(--ink)); }
+.about .h2, .about .lead { text-wrap: balance; }
+.about .lead { margin-top: 24px; }
+.about .facts { margin-top: clamp(32px, 6vh, 64px); }
+.about .facts span { color: #d8cfc1; }
 .bonus { min-height: 80svh; }
 .bonus .bg { background-image: url(img/bg-republik-abend.webp); background-position: center 40%; }
 .bonus .shade { background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(28,25,36,.7), rgba(28,25,36,.45) 70%), linear-gradient(180deg, var(--ink), transparent 25%, transparent 75%, var(--ink)); }
@@ -190,6 +197,9 @@ html.snapping body { position: relative; }
 @media (max-width: 820px) and (max-aspect-ratio: 4/5) {
   .hero .bg { background-image: url(img/bg-rom-abend-m.webp); }
   .berater .bg { background-image: url(img/bg-koenig-m.webp); }
+  .about .bg { background-image: url(img/bg-rom-tag-m.webp); }
   .bonus .bg { background-image: url(img/bg-republik-abend-m.webp); }
 }
 @media (max-width: 820px) { .hero .reveal { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 820px) { .about .facts > div { padding: 18px 12px; } .about .facts b { margin-bottom: 4px; } }
+@media (max-width: 820px) and (max-height: 640px) { .about .facts { margin-top: 20px; } .about .facts > div { padding: 11px 12px; } .about .lead { margin-top: 14px; } }
